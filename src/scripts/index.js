@@ -93,19 +93,19 @@ avatarForm.addEventListener("submit", handleAvatarFromSubmit);
 openProfileFormButton.addEventListener("click", () => {
   profileTitleInput.value = profileTitle.textContent;
   profileDescriptionInput.value = profileDescription.textContent;
-  clearValidation(profileForm, validationSettings); // ← передаем настройки
+  clearValidation(profileForm, validationSettings); 
   openModalWindow(profileFormModalWindow);
 });
 
 profileAvatar.addEventListener("click", () => {
   avatarForm.reset();
-  clearValidation(avatarForm, validationSettings); // ← передаем настройки
+  clearValidation(avatarForm, validationSettings); 
   openModalWindow(avatarFormModalWindow);
 });
 
 openCardFormButton.addEventListener("click", () => {
   cardForm.reset();
-  clearValidation(cardForm, validationSettings); // ← передаем настройки
+  clearValidation(cardForm, validationSettings); 
   openModalWindow(cardFormModalWindow);
 });
 
@@ -127,4 +127,4 @@ allPopups.forEach((popup) => {
 });
 
 // Включаем валидацию для всех форм
-enableValidation(validationSettings); // ← передаем настройки
+enableValidation(validationSettings); 
