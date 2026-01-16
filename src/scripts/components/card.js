@@ -14,28 +14,44 @@ const getTemplate = () => {
 };
 
 export const createCardElement = (
-  data,
+  cardData,
   { onPreviewPicture, onLikeIcon, onDeleteCard }
 ) => {
   const cardElement = getTemplate();
   const likeButton = cardElement.querySelector(".card__like-button");
   const deleteButton = cardElement.querySelector(".card__control-button_type_delete");
   const cardImage = cardElement.querySelector(".card__image");
+  const cardTitle = cardElement.querySelector(".card__title");
+  const likeCountElement = cardElement.querySelector(".card__like-count");
 
-  cardImage.src = data.link;
-  cardImage.alt = data.name;
-  cardElement.querySelector(".card__title").textContent = data.name;
+  cardImage.src = cardData.link;
+  cardImage.alt = cardData.name;
+  cardTitle.textContent = cardData.name;
 
-  if (onLikeIcon) {
+  if (likeCountElement && cardData.likes !== undefined) {
+    likeCountElement.textContent = cardData.likes.length;
+  }
+
+  if (likeButton && cardData.isLiked) {
+    likeButton.classList.add("card__like-button_is-active");
+  }
+
+  if (deleteButton && !cardData.isOwn) {
+    deleteButton.remove();
+  }
+
+  if (onLikeIcon && likeButton) {
     likeButton.addEventListener("click", () => onLikeIcon(likeButton));
   }
 
-  if (onDeleteCard) {
+  if (onDeleteCard && deleteButton) {
     deleteButton.addEventListener("click", () => onDeleteCard(cardElement));
   }
 
-  if (onPreviewPicture) {
-    cardImage.addEventListener("click", () => onPreviewPicture({name: data.name, link: data.link}));
+  if (onPreviewPicture && cardImage) {
+    cardImage.addEventListener("click", () => 
+      onPreviewPicture({ name: cardData.name, link: cardData.link })
+    );
   }
 
   return cardElement;
